@@ -3,7 +3,7 @@ const errorHandler = (err, req, res, next) => {
     const contains = err.message.includes('not found');
 
     if (err.message && contains){
-        return res.status(400).json({
+        return res.status(404).json({
             status: 'Not Found',
             code: 404,
             message: err.message,

@@ -37,7 +37,7 @@ class PostController {
         }
     }
 
-    async getPostsByAuthor(req, res, next) {
+    async findPostsByAuthor (req, res, next) {
         try {
             const post = await postService.findPostsByAuthor(req.params.author);
             return res.json(post);
@@ -59,7 +59,7 @@ class PostController {
         if (Array.isArray(req.query.values)) {
             values = req.query.values.reduce((acc, item) => acc + ',' + item);
         }else {
-            values = req.body.values;
+            values = req.query.values;
         }
         try {
             const posts = await postService.getPostByTags(values);

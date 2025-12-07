@@ -18,7 +18,7 @@ class postRepository {
         return Post.findByIdAndUpdate(id, {$inc: {likes:1}}, {new: true})
     }
 
-    async findPostByAuthorId(author) {
+    async findPostsByAuthor(author) {
         return Post.find({author: new RegExp(`^${author}$`, 'i')});
     }
 

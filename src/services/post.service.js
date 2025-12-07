@@ -23,12 +23,11 @@ class PostService {
 
     async findPostsByAuthor(author) {
        return await postRepository.findPostsByAuthor(author);
-
     }
 
     async addComment(postId, commenter, message) {
         const comment = {user: commenter, message};
-        const post = await postRepository.addComment(id, comment);
+        const post = await postRepository.addComment(postId, comment);
         if (!post) {
             throw new Error(`Post with id ${postId} not found`);
         }
@@ -58,7 +57,7 @@ class PostService {
         if (data.tags){
             data.tags.push(...post.tags);
         }
-        return new postRepository.updatePost(postId, data);
+        return await postRepository.updatePost(postId, data);
     }
 }
 
