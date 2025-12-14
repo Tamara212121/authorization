@@ -3,8 +3,8 @@ import userAccountService from '../services/userAccount.service.js';
 class UserAccountController {
     async register(req, res, next) {
         try {
-            const user = await userAccountService.register(req.body);
-            return res.status(201).json(user);
+            const userAccount = await userAccountService.register(req.body);
+            return res.status(201).json(userAccount);
         } catch (error) {
             return next(error);
         }
@@ -16,8 +16,8 @@ class UserAccountController {
 
     async deleteUser(req, res, next) {
         try {
-            const user = await userAccountService.removeUser(req.params.body);
-            return res.json(user);
+            const userAccount = await userAccountService.removeUser(req.params.user);
+            return res.json(userAccount);
         } catch (error) {
             return next(error);
         }
@@ -25,8 +25,8 @@ class UserAccountController {
 
     async updateUser(req, res, next) {
         try {
-            const user = await userAccountService.updateUser(req.params.user, req.body);
-            return res.json(user);
+            const userAccount = await userAccountService.updateUser(req.params.user, req.body);
+            return res.json(userAccount);
         } catch (error) {
             return next(error);
         }
@@ -37,8 +37,8 @@ class UserAccountController {
         try {
             const userRoles = await userAccountService.changeRoles(user, role, true);
             return res.json(userRoles);
-        } catch (error) {
-            return next(error);
+        } catch (err) {
+            return next(err);
         }
     }
 
@@ -58,8 +58,8 @@ class UserAccountController {
 
     async getUser(req, res, next) {
         try {
-            const user = await userAccountService.getUser(req.params.user);
-            return res.json(user);
+            const userAccount = await userAccountService.getUser(req.params.user);
+            return res.json(userAccount);
         }catch(error) {
             return next(error);
         }

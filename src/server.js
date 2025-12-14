@@ -11,7 +11,6 @@ app.use(express.json());
 
 app.use('/forum', postRoutes);
 app.use('/account', userAccountRoutes);
-
 app.use(errorHandler);
 
 const connectDB = async () => {
