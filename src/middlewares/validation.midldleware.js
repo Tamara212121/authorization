@@ -1,4 +1,5 @@
 import Joi from 'joi';
+import {USER, MODERATOR, ADMIN } from "../config/constants.js";
 
 const schemas = {
     createPost: Joi.object({
@@ -31,7 +32,7 @@ const schemas = {
         lastname: Joi.string(),
     }),
     changeRoles: Joi.object({
-        role: Joi.string().valid('USER', 'MODERATOR', 'ADMIN').insensitive().required(),
+        role: Joi.string().valid(USER, MODERATOR, ADMIN).insensitive().required(),
         user: Joi.string().required()
     }),
 }

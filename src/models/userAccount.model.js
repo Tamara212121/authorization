@@ -1,5 +1,6 @@
 import {model, Schema} from "mongoose";
 import bcrypt from "bcrypt";
+import {USER} from "../config/constants.js";
 
 const userAccountSchema =  new Schema({
     _id: {
