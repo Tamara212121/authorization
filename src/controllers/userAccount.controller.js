@@ -11,7 +11,8 @@ class UserAccountController {
     }
 
     async login(req, res, next) {
-        //TODO
+        const userAccount = await userAccountService.getUser(req.principal.username);
+        return res.json(userAccount);
     }
 
     async deleteUser(req, res, next) {
@@ -53,7 +54,8 @@ class UserAccountController {
     }
 
     async changePassword(req, res, next) {
-        //TODO
+        await userAccountService.changePassword(req.principal.username, req.body.password);
+        return res.sendStatus(204);
     }
 
     async getUser(req, res, next) {

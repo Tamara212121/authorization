@@ -24,12 +24,12 @@ const schemas = {
     register: Joi.object({
         login: Joi.string().required(),
         password: Joi.string().required(),
-        firstname: Joi.string().required(),
-        lastname: Joi.string().required(),
+        firstName: Joi.string().required(),
+        lastName: Joi.string().required(),
     }),
     updateUser: Joi.object({
-        firstname: Joi.string(),
-        lastname: Joi.string(),
+        firstName: Joi.string(),
+        lastName: Joi.string(),
     }),
     changeRoles: Joi.object({
         role: Joi.string().valid(USER, MODERATOR, ADMIN).insensitive().required(),
