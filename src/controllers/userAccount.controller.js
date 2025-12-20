@@ -1,12 +1,12 @@
-import userAccountService from '../services/userAccount.service.js';
+import userAccountService from "../services/userAccount.service.js";
 
 class UserAccountController {
     async register(req, res, next) {
         try {
             const userAccount = await userAccountService.register(req.body);
             return res.status(201).json(userAccount);
-        } catch (error) {
-            return next(error);
+        } catch (err) {
+            return next(err);
         }
     }
 
@@ -19,8 +19,8 @@ class UserAccountController {
         try {
             const userAccount = await userAccountService.removeUser(req.params.user);
             return res.json(userAccount);
-        } catch (error) {
-            return next(error);
+        } catch (err) {
+            return next(err);
         }
     }
 
@@ -28,8 +28,8 @@ class UserAccountController {
         try {
             const userAccount = await userAccountService.updateUser(req.params.user, req.body);
             return res.json(userAccount);
-        } catch (error) {
-            return next(error);
+        } catch (err) {
+            return next(err);
         }
     }
 
@@ -48,8 +48,8 @@ class UserAccountController {
         try {
             const userRoles = await userAccountService.changeRoles(user, role, false);
             return res.json(userRoles);
-        } catch (error) {
-            return next(error);
+        } catch (err) {
+            return next(err);
         }
     }
 
@@ -62,8 +62,8 @@ class UserAccountController {
         try {
             const userAccount = await userAccountService.getUser(req.params.user);
             return res.json(userAccount);
-        }catch(error) {
-            return next(error);
+        } catch (err) {
+            return next(err);
         }
     }
 }

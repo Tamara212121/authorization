@@ -1,18 +1,16 @@
-import e from "express";
-
 const errorHandler = (err, req, res, next) => {
     console.log(err.stack);
 
-    if (err.message && err.message.includes('not found')){
+    if (err.message && err.message.includes('not found')) {
         return res.status(404).json({
-            status: 'Not Found',
+            status: 'Not found',
             code: 404,
             message: err.message,
             path: req.path
         });
     }
 
-    if (err.message && err.message.includes('login already exists')){
+    if (err.message && err.message.includes('login already exists')) {
         return res.status(409).json({
             status: 'Conflict',
             code: 409,

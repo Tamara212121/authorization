@@ -1,21 +1,21 @@
 import UserAccount from '../models/userAccount.model.js';
 
 class UserAccountRepository {
-    async addUser(user){
+    async addUser(user) {
         const userAccount = new UserAccount(user);
         return userAccount.save();
     }
 
-    async findUser(login){
+    async findUser(login) {
         return UserAccount.findById(login);
     }
 
-    async removeUser(login){
+    async removeUser(login) {
         return UserAccount.findByIdAndDelete(login);
     }
 
     async updateUser(login, user){
-        return UserAccount.findByIdAndUpdate(login, user,{new: true});
+        return UserAccount.findByIdAndUpdate(login, user, {new: true});
     }
 
     async addRole(login, role) {
@@ -26,9 +26,9 @@ class UserAccountRepository {
         return UserAccount.findByIdAndUpdate(login, {$pull: {roles: role}}, {new: true});
     }
 
-    async changePassword(login, password){
+    async changePassword(login, password) {
         const user = await UserAccount.findById(login);
-        if (user) {
+        if(user){
             user.password = password;
             return await user.save();
         }

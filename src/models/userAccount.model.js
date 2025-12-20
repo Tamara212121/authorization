@@ -1,8 +1,8 @@
 import {model, Schema} from "mongoose";
-import bcrypt from "bcrypt";
+import bcrypt from 'bcrypt'
 import {USER} from "../config/constants.js";
 
-const userAccountSchema =  new Schema({
+const userAccountSchema = new Schema({
     _id: {
         type: String,
         required: true,
@@ -22,26 +22,27 @@ const userAccountSchema =  new Schema({
     },
     roles: {
         type: [String],
-        default: ['USER']
-    },
+        default: [USER]
+    }
 }, {
     versionKey: false,
     toJSON: {
-        transform:(doc, ret) => {
+        transform: (doc, ret) => {
             ret.login = ret._id;
             delete ret._id;
             delete ret.password;
         }
     }
 })
-userAccountSchema.pre('save', async function (next) {
-    if (this.isModified('password')) {
+
+userAccountSchema.pre('save', async function() {
+    if(this.isModified('password')) {
         const salt = await bcrypt.genSalt(12);
         this.password = await bcrypt.hash(this.password, salt);
     }
 })
 
-userAccountSchema.methods.comparePassword = async function (plainTextPassword) {
+userAccountSchema.methods.comparePassword = async function(plainTextPassword) {
     return await bcrypt.compare(plainTextPassword, this.password);
 }
 
